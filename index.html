@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Agricultural Graduate Birthday Celebration — Mobile Responsive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Fonts */
+    @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap");
+
+    :root {
+      /* Scales nicely across devices */
+      --hero-size: clamp(2.25rem, 8vw + 1rem, 7rem); /* main heading */
+      --name-size: clamp(1.75rem, 6vw + 0.5rem, 4rem);
+      --sun-size: clamp(3.5rem, 10vw, 6rem);
+      --cloud-1: clamp(2.25rem, 9vw, 4rem);
+      --cloud-2: clamp(3rem, 12vw, 5rem);
+      --plant-size: clamp(1.75rem, 6vw, 2.5rem);
+      --track-height: clamp(6px, 2.2vw, 12px);
+      --field-height: clamp(70px, 20vh, 140px);
+      --tractor-width: clamp(90px, 22vw, 160px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f7f0;
+      overflow-x: hidden;
+      margin: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .title-font { font-family: "Dancing Script", cursive; }
+
+    /* Scene layers */
+    .field {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: var(--field-height);
+      background: linear-gradient(to bottom, #5a7c3e, #3a5a20);
+    }
+
+    .track {
+      position: absolute;
+      bottom: calc(var(--field-height) - var(--track-height) - 20px);
+      left: 0;
+      height: var(--track-height);
+      width: 100%;
+      background: repeating-linear-gradient(
+        to right,
+        #8b5a2b,
+        #8b5a2b 20px,
+        #a67c52 20px,
+        #a67c52 40px
+      );
+      opacity: 0.9;
+    }
+
+    .sun {
+      width: var(--sun-size);
+      height: var(--sun-size);
+      animation: sunPulse 6s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+    }
+
+    @keyframes sunPulse {
+      0%,100%{ transform: scale(1); opacity: 0.9; }
+      50%{ transform: scale(1.06); opacity: 1; }
+    }
+
+    .cloud-1 { font-size: var(--cloud-1); }
+    .cloud-2 { font-size: var(--cloud-2); animation-delay: .5s; }
+
+    .float { animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-10px) } }
+
+    /* Plants scale with viewport */
+    .plant i { font-size: var(--plant-size); }
+    .plant { position: absolute; bottom: calc(var(--field-height) - 4px); transform-origin: bottom; animation: grow 3s ease-in-out infinite alternate; }
+    @keyframes grow { 0%{ transform: scaleY(.92) } 100%{ transform: scaleY(1.08) } }
+
+    /* Tractor animation fully CSS-driven, responsive distance */
+    .tractor { position: absolute; bottom: calc(var(--field-height) + 10px); width: var(--tractor-width); height: auto; filter: drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
+
+    /* Use 100dvw so mobile browser UI changes don't break the loop distance */
+    @keyframes moveTractor {
+      0%   { transform: translateX(-110%) scaleX(1); }
+      49%  { transform: translateX(calc(100dvw + 110%)) scaleX(1); }
+      50%  { transform: translateX(calc(100dvw + 110%)) scaleX(-1); }
+      100% { transform: translateX(-110%) scaleX(-1); }
+    }
+
+    .tractor i { font-size: clamp(2rem, 7vw, 3rem); color: #166534; }
+    .tractor.run { animation: moveTractor 18s linear infinite; }
+
+    /* Motion safety for users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .float, .plant, .tractor.run, .sun { animation: none !important; }
+    }
+
+    /* Card style is retained for future extensibility */
+    .card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+    .card:hover { transform: translateY(-6px) rotateX(3deg); box-shadow: 0 16px 40px rgba(0,0,0,.14); }
+
+    /* Title glow kept subtle for mobile readability */
+    .glow { text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 10px rgba(230,0,115,.5); }
+
+    /* Small devices: fewer decorative plants to reduce clutter */
+    @media (max-width: 420px) {
+      .plant.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3">
+  <!-- Decorative/Background Layer -->
+  <div class="absolute inset-0 overflow-hidden -z-10">
+    <!-- Sun -->
+    <div aria-hidden="true" class="sun absolute top-6 right-4 rounded-full bg-yellow-300"></div>
+
+    <!-- Clouds -->
+    <i aria-hidden="true" class="fas fa-cloud text-white opacity-30 absolute top-16 left-1/4 float cloud-1"></i>
+    <i aria-hidden="true" class="fas fa-cloud text-white opacity-40 absolute top-1/4 right-1/5 float cloud-2"></i>
+
+    <!-- Field & Track -->
+    <div class="field"></div>
+    <div class="track"></div>
+
+    <!-- Tractor (CSS animation only) -->
+    <div class="tractor run left-0">
+      <i class="fas fa-tractor" aria-hidden="true"></i>
+      <span class="sr-only">Tractor moving across the field</span>
+    </div>
+
+    <!-- Plants (some hidden on very small screens) -->
+    <div class="plant" style="left: 20%"><i class="fas fa-wheat-awn text-amber-300"></i></div>
+    <div class="plant hide-sm" style="left: 33%"><i class="fas fa-carrot text-orange-500"></i></div>
+    <div class="plant" style="left: 72%"><i class="fas fa-apple-whole text-red-500" style="font-size: calc(var(--plant-size) * 1.2)"></i></div>
+    <div class="plant hide-sm" style="left: 60%"><i class="fas fa-seedling text-lime-500"></i></div>
+  </div>
+
+  <!-- Content Layer -->
+  <main class="relative z-10 w-full max-w-[1100px]">
+    <section class="text-center px-3">
+      <h1 class="title-font text-green-700 mb-2 glow" style="font-size: var(--hero-size); line-height: 1.1;">Vesel rojstni dan!</h1>
+    </section>
+  </main>
+
+  <script>
+    // Progressive enhancement: stagger plant animations
+    document.addEventListener('DOMContentLoaded', () => {
+      const plants = document.querySelectorAll('.plant');
+      plants.forEach((plant, i) => plant.style.animationDelay = `${i * 0.25}s`);
+    });
+  </script>
+</body>
+</html>
